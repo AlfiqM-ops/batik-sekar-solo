@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ object.judul }}</h1>
+<small class="text-muted">{{ object.kategori }} | {{ object.penulis }}</small>
+<p class="mt-3">{{ object.isi|linebreaksbr }}</p>
+{% if user.is_staff or user == object.penulis %}
+  <a href="{% url 'berita:update' object.pk %}">Ubah</a>
+  <a href="{% url 'berita:delete' object.pk %}">Hapus</a>
+{% endif %}
+{% endblock %}

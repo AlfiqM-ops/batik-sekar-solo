@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Berita</h1>
+{% if user.is_authenticated %}
+  <a class="btn btn-success mb-3" href="{% url 'berita:create' %}">Tambah Berita</a>
+{% endif %}
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-6">
+    <input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Cari judul">
+  </div>
+  <div class="col-md-4">
+    <select class="form-select" name="kategori">
+      <option value="">Semua kategori</option>
+      {% for k in daftar_kategori %}
+      <option value="{{ k.pk }}" {% if request.GET.kategori == k.pk|stringformat:"s" %}selected{% endif %}>{{ k.nama }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-batik w-100">Cari</button></div>
+</form>
+<div class="row g-3">
+  {% for b in object_list %}
+  <div class="col-md-4">
+    <div class="card h-100"><div class="card-body">
+      <h5>{{ b.judul }}</h5>
+      <small class="text-muted">{{ b.kategori }} | {{ b.dibuat|date:"d M Y" }}</small>
+      <p>{{ b.isi|truncatewords:20 }}</p>
+      <a href="{% url 'berita:detail' b.pk %}">Selengkapnya</a>
+    </div></div>
+  </div>
+  {% empty %}
+  <p>Belum ada berita.</p>
+  {% endfor %}
+</div>
+<div class="mt-3">
+  {% if page_obj.has_previous %}
+    <a href="{% querystring page=page_obj.previous_page_number %}">Sebelumnya</a>
+  {% endif %}
+  {% if page_obj.has_next %}
+    <a href="{% querystring page=page_obj.next_page_number %}">Berikutnya</a>
+  {% endif %}
+</div>
+{% endblock %}

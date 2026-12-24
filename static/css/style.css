@@ -1,0 +1,10 @@
+body { background: #fbf7f0; color: #2f2118; }
+.bg-batik { background: #4a2c1a; }
+.hero { padding: 4rem 1rem; background: #efe0c6; border-radius: 1rem; }
+.btn-batik { background: #7a4a24; color: #fff; }
+.btn-batik:hover { background: #5c3719; color: #fff; }
+.card { border-color: #e2cfae; }
+
+.card { transition: 0.2s; border-radius: 0.75rem; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(74, 44, 26, 0.15); }
+h1, h2 { color: #4a2c1a; }
