@@ -1,32 +1,102 @@
+
 {% extends "base.html" %}
+{% load static %}
+
 {% block content %}
+
+<!-- Hero / Banner Utama -->
 <section class="hero text-center">
-  <h1>Batik Sekar Solo</h1>
-  <p>Batik khas Solo untuk acara resmi maupun sehari-hari.</p>
-  <a class="btn btn-batik" href="{% url 'berita:list' %}">Lihat Promo &amp; Berita</a>
+    <h1>Batik Sekar Solo</h1>
+    <p>Batik khas Solo untuk acara resmi maupun sehari-hari.</p>
+    <a class="btn btn-batik" href="{% url 'berita:list' %}">
+        Lihat Promo &amp; Berita
+    </a>
 </section>
+
+<!-- Produk Kami -->
 <h2 class="mt-5 mb-3">Produk Kami</h2>
+
 <div class="row g-3">
-  <div class="col-md-4"><div class="card h-100"><div class="card-body">
-    <h5>Batik Tulis</h5><p>Digambar tangan dengan canting, tiap kain unik.</p>
-  </div></div></div>
-  <div class="col-md-4"><div class="card h-100"><div class="card-body">
-    <h5>Batik Cap</h5><p>Motif rapi dengan harga lebih terjangkau.</p>
-  </div></div></div>
-  <div class="col-md-4"><div class="card h-100"><div class="card-body">
-    <h5>Kemeja &amp; Busana</h5><p>Pakaian jadi untuk pria, wanita, dan anak.</p>
-  </div></div></div>
+
+    <!-- Produk Batik Tulis -->
+    <div class="col-md-4">
+        <div class="card h-100">
+            <img src="{% static 'images/batik-tulis.jpg' %}"
+                 class="card-img-top"
+                 alt="Batik Tulis">
+
+            <div class="card-body">
+                <h5 class="card-title">Batik Tulis</h5>
+                <p class="card-text">
+                    Digambar tangan dengan canting, tiap kain memiliki keunikan tersendiri.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Produk Batik Cap -->
+    <div class="col-md-4">
+        <div class="card h-100">
+            <img src="{% static 'images/batik-cap.jpg' %}"
+                 class="card-img-top"
+                 alt="Batik Cap">
+
+            <div class="card-body">
+                <h5 class="card-title">Batik Cap</h5>
+                <p class="card-text">
+                    Memiliki motif yang rapi dengan harga lebih terjangkau.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Produk Kemeja Batik -->
+    <div class="col-md-4">
+        <div class="card h-100">
+            <img src="{% static 'images/kemeja-batik.jpg' %}"
+                 class="card-img-top"
+                 alt="Kemeja Batik">
+
+            <div class="card-body">
+                <h5 class="card-title">Kemeja &amp; Busana</h5>
+                <p class="card-text">
+                    Pilihan pakaian batik untuk pria, wanita, dan anak-anak.
+                </p>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<!-- Berita Terbaru -->
 <h2 class="mt-5 mb-3">Berita Terbaru</h2>
+
 <div class="row g-3">
-  {% for b in berita_terbaru %}
-  <div class="col-md-4"><div class="card h-100"><div class="card-body">
-    <h5>{{ b.judul }}</h5>
-    <p>{{ b.isi|truncatewords:15 }}</p>
-    <a href="{% url 'berita:detail' b.pk %}">Selengkapnya</a>
-  </div></div></div>
-  {% empty %}
-  <p>Belum ada berita.</p>
-  {% endfor %}
+
+    {% for b in berita_terbaru %}
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ b.judul }}</h5>
+
+                <p class="card-text">
+                    {{ b.isi|truncatewords:15 }}
+                </p>
+
+                <a href="{% url 'berita:detail' b.pk %}">
+                    Selengkapnya
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+
+    <p>Belum ada berita.</p>
+
+    {% endfor %}
+
 </div>
+
 {% endblock %}
