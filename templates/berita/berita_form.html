@@ -4,6 +4,7 @@
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
-  <button class="btn btn-primary">Simpan</button>
+  <button type="submit" class="btn btn-batik">Simpan</button>
+  <a class="btn btn-outline-secondary" href="{% url 'berita:list' %}">Batal</a>
 </form>
 {% endblock %}
