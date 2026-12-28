@@ -3,4 +3,13 @@
 <h1>{{ object.judul }}</h1>
 <small class="text-muted">{{ object.kategori }} | {{ object.penulis }}</small>
 <p class="mt-3">{{ object.isi|linebreaksbr }}</p>
+<div class="d-flex flex-wrap gap-2 mt-4">
+    <a class="btn btn-outline-secondary" href="{% url 'berita:list' %}">Kembali</a>
+    {% if user.is_authenticated %}
+        {% if user.is_staff or user == object.penulis %}
+            <a class="btn btn-warning" href="{% url 'berita:update' object.pk %}">Ubah</a>
+            <a class="btn btn-danger" href="{% url 'berita:delete' object.pk %}">Hapus</a>
+        {% endif %}
+    {% endif %}
+</div>
 {% endblock %}

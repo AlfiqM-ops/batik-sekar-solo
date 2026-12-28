@@ -129,3 +129,4 @@ TIME_ZONE = "Asia/Jakarta"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
+LOGIN_URL = "login"

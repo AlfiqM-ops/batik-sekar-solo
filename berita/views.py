@@ -1,4 +1,8 @@
-from django.views.generic import ListView, DetailView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.messages.views import SuccessMessageMixin
+from django.urls import reverse_lazy
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from .forms import BeritaForm
 from .models import Berita, Kategori
 
 
@@ -24,3 +28,34 @@ class BeritaList(ListView):
 
 class BeritaDetail(DetailView):
     model = Berita
+
+
+class PemilikMixin(LoginRequiredMixin, UserPassesTestMixin):
+    """Berita hanya dapat diubah atau dihapus oleh penulis atau staff."""
+
+    def test_func(self):
+        return self.request.user.is_staff or self.get_object().penulis == self.request.user
+
+
+class BeritaCreate(SuccessMessageMixin, LoginRequiredMixin, CreateView):
+    model = Berita
+    form_class = BeritaForm
+    success_url = reverse_lazy("berita:list")
+    success_message = "Berita berhasil ditambahkan."
+
+    def form_valid(self, form):
+        form.instance.penulis = self.request.user
+        return super().form_valid(form)
+
+
+class BeritaUpdate(SuccessMessageMixin, PemilikMixin, UpdateView):
+    model = Berita
+    form_class = BeritaForm
+    success_url = reverse_lazy("berita:list")
+    success_message = "Berita berhasil diperbarui."
+
+
+class BeritaDelete(SuccessMessageMixin, PemilikMixin, DeleteView):
+    model = Berita
+    success_url = reverse_lazy("berita:list")
+    success_message = "Berita berhasil dihapus."
