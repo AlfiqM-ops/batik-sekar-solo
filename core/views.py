@@ -1,6 +1,7 @@
 from django.views.generic import TemplateView
 from berita.models import Berita
 
+
 class HomeView(TemplateView):
     template_name = "core/landing.html"
 
