@@ -100,3 +100,16 @@
 </div>
 
 {% endblock %}
+
+<h2 class="mt-5 mb-3">Berita Terbaru</h2>
+<div class="row g-3">
+    {% for b in berita_terbaru %}
+    <div class="col-md-4"><div class="card h-100"><div class="card-body">
+        <h5>{{ b.judul }}</h5>
+        <p>{{ b.isi|truncatewords:15 }}</p>
+        <a href="{% url 'berita:detail' b.pk %}">Selengkapnya</a>
+    </div></div></div>
+    {% empty %}
+    <p>Belum ada berita.</p>
+    {% endfor %}
+</div>
